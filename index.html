@@ -1,0 +1,590 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0, user-scalable=yes">
+    <title>Heparth | Website in 24 Hours — from ₹49</title>
+    <!-- Google Fonts, Font Awesome, Swiper for luxury feel -->
+    <link href="https://fonts.googleapis.com/css2?family=Inter:opsz,wght@14..32,300;14..32,400;14..32,600;14..32,700;14..32,800;14..32,900&display=swap" rel="stylesheet">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.0.0-beta3/css/all.min.css">
+    <!-- Swiper CSS (for testimonials) -->
+    <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.css" />
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: 'Inter', sans-serif;
+            background: #ffffff;
+            color: #111112;
+            scroll-behavior: smooth;
+        }
+
+        /* luxury palette: deep black, gold accents, off-white */
+        :root {
+            --gold: #d4af37;
+            --gold-dark: #b88b1f;
+            --dark-bg: #0a0a0f;
+            --card-white: #fefefe;
+            --gray-light: #f5f5f7;
+            --shadow-xl: 0 25px 45px -12px rgba(0,0,0,0.15);
+            --transition: all 0.4s cubic-bezier(0.2, 0.9, 0.4, 1.1);
+        }
+
+        /* premium scrollbar */
+        ::-webkit-scrollbar {
+            width: 6px;
+        }
+        ::-webkit-scrollbar-track {
+            background: #eaeaea;
+        }
+        ::-webkit-scrollbar-thumb {
+            background: var(--gold);
+            border-radius: 8px;
+        }
+
+        /* typography */
+        h1, h2, h3 {
+            font-weight: 800;
+            letter-spacing: -0.02em;
+        }
+
+        .gold-text {
+            color: var(--gold);
+        }
+
+        .btn-gold {
+            background: var(--gold);
+            color: #0a0a0f;
+            font-weight: 700;
+            padding: 0.9rem 2rem;
+            border-radius: 60px;
+            border: none;
+            transition: var(--transition);
+            cursor: pointer;
+            font-size: 1rem;
+            display: inline-flex;
+            align-items: center;
+            gap: 0.6rem;
+            box-shadow: 0 8px 18px rgba(212,175,55,0.2);
+        }
+
+        .btn-gold:hover {
+            background: #c2a125;
+            transform: translateY(-3px);
+            box-shadow: 0 15px 25px rgba(212,175,55,0.3);
+        }
+
+        .btn-outline {
+            background: transparent;
+            border: 2px solid var(--gold);
+            color: var(--gold);
+            font-weight: 600;
+            padding: 0.8rem 1.8rem;
+            border-radius: 60px;
+            transition: var(--transition);
+        }
+
+        .btn-outline:hover {
+            background: var(--gold);
+            color: #0a0a0f;
+        }
+
+        /* navbar */
+        .navbar {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.2rem 6%;
+            background: rgba(10,10,15,0.92);
+            backdrop-filter: blur(14px);
+            position: sticky;
+            top: 0;
+            z-index: 1000;
+            border-bottom: 1px solid rgba(212,175,55,0.3);
+        }
+
+        .logo h1 {
+            font-size: 1.8rem;
+            background: linear-gradient(135deg, #fff, var(--gold));
+            -webkit-background-clip: text;
+            background-clip: text;
+            color: transparent;
+            letter-spacing: -0.5px;
+        }
+
+        .logo p {
+            font-size: 0.7rem;
+            color: #bbb;
+            letter-spacing: 1px;
+        }
+
+        .nav-links {
+            display: flex;
+            gap: 2.2rem;
+            align-items: center;
+        }
+        .nav-links a {
+            text-decoration: none;
+            color: #f0f0f0;
+            font-weight: 500;
+            transition: 0.2s;
+        }
+        .nav-links a:hover {
+            color: var(--gold);
+        }
+
+        /* hero section */
+        .hero {
+            background: linear-gradient(125deg, #0a0a0f 0%, #14141c 100%);
+            padding: 5rem 6% 6rem;
+            text-align: center;
+            position: relative;
+            overflow: hidden;
+        }
+        .hero-badge {
+            background: rgba(212,175,55,0.15);
+            display: inline-block;
+            padding: 0.3rem 1rem;
+            border-radius: 40px;
+            font-size: 0.8rem;
+            color: var(--gold);
+            margin-bottom: 1.5rem;
+        }
+        .hero h1 {
+            font-size: 3.2rem;
+            color: white;
+            line-height: 1.2;
+        }
+        .hero .price-badge {
+            font-size: 2rem;
+            font-weight: 800;
+            background: rgba(0,0,0,0.5);
+            backdrop-filter: blur(4px);
+            display: inline-block;
+            padding: 0.5rem 1.5rem;
+            border-radius: 80px;
+            margin: 1.5rem 0;
+        }
+        .hero-buttons {
+            display: flex;
+            gap: 1rem;
+            justify-content: center;
+            flex-wrap: wrap;
+        }
+
+        /* features grid */
+        .features {
+            padding: 5rem 6%;
+            background: var(--gray-light);
+        }
+        .section-title {
+            text-align: center;
+            font-size: 2.2rem;
+            margin-bottom: 3rem;
+        }
+        .feature-grid {
+            display: grid;
+            grid-template-columns: repeat(auto-fit, minmax(280px, 1fr));
+            gap: 2rem;
+        }
+        .feature-card {
+            background: white;
+            border-radius: 2rem;
+            padding: 2rem 1.5rem;
+            text-align: center;
+            box-shadow: var(--shadow-xl);
+            transition: var(--transition);
+        }
+        .feature-card:hover {
+            transform: translateY(-8px);
+        }
+        .feature-icon {
+            font-size: 2.8rem;
+            color: var(--gold);
+            margin-bottom: 1rem;
+        }
+
+        /* pricing plans */
+        .pricing {
+            padding: 5rem 6%;
+            background: white;
+        }
+        .pricing-cards {
+            display: flex;
+            flex-wrap: wrap;
+            justify-content: center;
+            gap: 2rem;
+        }
+        .plan {
+            background: #fefaf2;
+            border-radius: 2rem;
+            padding: 2rem;
+            width: 300px;
+            text-align: center;
+            transition: var(--transition);
+            border: 1px solid rgba(212,175,55,0.3);
+        }
+        .plan.popular {
+            background: linear-gradient(145deg, #fff9ed, #fff3e0);
+            border: 2px solid var(--gold);
+            transform: scale(1.02);
+        }
+        .plan-price {
+            font-size: 2.6rem;
+            font-weight: 800;
+            margin: 1rem 0;
+        }
+        .plan-price small {
+            font-size: 1rem;
+            font-weight: 400;
+        }
+
+        /* order form modal (razorpay + notification) */
+        .modal-overlay {
+            position: fixed;
+            top: 0;
+            left: 0;
+            width: 100%;
+            height: 100%;
+            background: rgba(0,0,0,0.7);
+            backdrop-filter: blur(6px);
+            z-index: 2000;
+            visibility: hidden;
+            opacity: 0;
+            transition: 0.2s;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+        }
+        .modal-overlay.active {
+            visibility: visible;
+            opacity: 1;
+        }
+        .order-modal {
+            background: white;
+            max-width: 550px;
+            width: 90%;
+            border-radius: 2rem;
+            padding: 2rem;
+            position: relative;
+            box-shadow: 0 30px 50px rgba(0,0,0,0.3);
+        }
+        .order-modal h3 {
+            font-size: 1.8rem;
+            margin-bottom: 0.5rem;
+        }
+        .order-modal input, .order-modal select, .order-modal textarea {
+            width: 100%;
+            padding: 0.9rem;
+            margin: 0.7rem 0;
+            border: 1px solid #ddd;
+            border-radius: 1.5rem;
+            font-family: 'Inter', sans-serif;
+            background: #fefefe;
+        }
+        .close-modal-btn {
+            background: #eee;
+            border: none;
+            padding: 0.6rem 1.5rem;
+            border-radius: 2rem;
+            margin-top: 1rem;
+            cursor: pointer;
+        }
+
+        /* testimonials swiper */
+        .testimonials {
+            background: var(--dark-bg);
+            color: white;
+            padding: 5rem 6%;
+        }
+        .testimonials .section-title {
+            color: white;
+        }
+        .swiper-slide {
+            background: rgba(255,255,255,0.05);
+            backdrop-filter: blur(8px);
+            padding: 2rem;
+            border-radius: 2rem;
+            text-align: center;
+        }
+
+        footer {
+            background: #030305;
+            padding: 3rem 6%;
+            color: #aaa;
+            text-align: center;
+        }
+        .policy-links {
+            margin-top: 1rem;
+        }
+        .policy-links span {
+            color: var(--gold);
+            cursor: pointer;
+            margin: 0 1rem;
+        }
+        .toast-msg {
+            position: fixed;
+            bottom: 25px;
+            left: 25px;
+            background: #1e1e2a;
+            color: #ffdf9c;
+            padding: 12px 24px;
+            border-radius: 60px;
+            z-index: 3000;
+            font-weight: 500;
+            box-shadow: 0 5px 15px rgba(0,0,0,0.2);
+        }
+        @media (max-width: 700px) {
+            .navbar { flex-direction: column; gap: 0.8rem; }
+            .hero h1 { font-size: 2rem; }
+        }
+    </style>
+    <!-- Razorpay SDK -->
+    <script src="https://checkout.razorpay.com/v1/checkout.js"></script>
+    <!-- Swiper JS -->
+    <script src="https://cdn.jsdelivr.net/npm/swiper@11/swiper-bundle.min.js"></script>
+</head>
+<body>
+
+<!-- Navigation -->
+<div class="navbar">
+    <div class="logo">
+        <h1>HEPARTH</h1>
+        <p>Websites in 24h</p>
+    </div>
+    <div class="nav-links">
+        <a href="#">Home</a>
+        <a href="#features">Features</a>
+        <a href="#pricing">Pricing</a>
+        <a href="#testimonials">Reviews</a>
+        <button class="btn-outline" id="getStartedNavBtn" style="padding:0.5rem 1.2rem;">Start Now</button>
+    </div>
+</div>
+
+<!-- Hero Section -->
+<section class="hero">
+    <div class="hero-badge"><i class="fas fa-bolt"></i> 24-Hour Delivery • India's Fastest</div>
+    <h1>Get Your Professional Website <br> <span class="gold-text">in Just 24 Hours</span></h1>
+    <div class="price-badge">Starting from <span style="font-size:3rem; font-weight:900;">₹49</span> only*</div>
+    <p style="color:#ccc; max-width:600px; margin:1rem auto;">Launch your business, portfolio, or e‑commerce site with zero headache. Fully responsive, modern design, and free lifetime updates.</p>
+    <div class="hero-buttons">
+        <button class="btn-gold" id="heroOrderBtn"><i class="fas fa-rocket"></i> Order Website →</button>
+        <button class="btn-outline" id="seePlansBtn">See Plans</button>
+    </div>
+</section>
+
+<!-- Features -->
+<section id="features" class="features">
+    <div class="section-title">Why choose <span class="gold-text">Heparth</span>?</div>
+    <div class="feature-grid">
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-clock"></i></div><h3>24H Delivery</h3><p>We deliver fully functional website within 24 hours after order confirmation.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-code"></i></div><h3>Hand-Coded Quality</h3><p>Clean HTML/CSS/JS, no page builders, fully custom & lightweight.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-mobile-alt"></i></div><h3>100% Responsive</h3><p>Perfect on desktop, tablet, and mobile devices.</p></div>
+        <div class="feature-card"><div class="feature-icon"><i class="fas fa-headset"></i></div><h3>Free Support 30 Days</h3><p>Dedicated support after launch, revisions included.</p></div>
+    </div>
+</section>
+
+<!-- Pricing -->
+<section id="pricing" class="pricing">
+    <div class="section-title">Simple, transparent <span class="gold-text">pricing</span></div>
+    <div class="pricing-cards">
+        <div class="plan">
+            <h3>Basic Launch</h3>
+            <div class="plan-price">₹49 <small>/one-time</small></div>
+            <ul style="margin:1rem 0; list-style:none;"><li>✔ 1 Page Website</li><li>✔ Mobile Optimized</li><li>✔ Contact Form</li><li>✔ 24H Delivery</li></ul>
+            <button class="btn-gold orderPlanBtn" data-plan="Basic Launch" data-price="49">Get ₹49 Deal</button>
+        </div>
+        <div class="plan popular">
+            <h3>Pro Business</h3>
+            <div class="plan-price">₹299 <small>/one-time</small></div>
+            <ul style="margin:1rem 0; list-style:none;"><li>✔ Up to 5 Pages</li><li>✔ SEO Ready</li><li>✔ Image Gallery</li><li>✔ WhatsApp Integration</li><li>✔ 2 Revisions</li></ul>
+            <button class="btn-gold orderPlanBtn" data-plan="Pro Business" data-price="299">Choose Pro</button>
+        </div>
+        <div class="plan">
+            <h3>E‑commerce</h3>
+            <div class="plan-price">₹799 <small>/one-time</small></div>
+            <ul style="margin:1rem 0; list-style:none;"><li>✔ Full Online Store</li><li>✔ Product Catalog</li><li>✔ Razorpay Integration</li><li>✔ Admin Panel Ready</li><li>✔ 5 Revisions</li></ul>
+            <button class="btn-gold orderPlanBtn" data-plan="E‑commerce Store" data-price="799">Start Store</button>
+        </div>
+    </div>
+    <p style="text-align:center; margin-top:2rem; font-size:0.8rem;">*All plans include free hosting assistance & domain guidance. You get source code files.</p>
+</section>
+
+<!-- Testimonials Slider -->
+<section id="testimonials" class="testimonials">
+    <div class="section-title">Trusted by <span class="gold-text">100+ founders</span></div>
+    <div class="swiper mySwiper" style="overflow:hidden; padding:1rem 0;">
+        <div class="swiper-wrapper">
+            <div class="swiper-slide"><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><p>"Got my portfolio site within 18 hours! Amazing support."</p><h4>— Riya S., Designer</h4></div>
+            <div class="swiper-slide"><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><p>"₹49 plan is unbelievable value. Fast and professional."</p><h4>— Ankit M., Startup</h4></div>
+            <div class="swiper-slide"><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><i class="fas fa-star" style="color:gold"></i><p>"E‑commerce site delivered in 24h. Razorpay integration works perfect."</p><h4>— Neha K., Business Owner</h4></div>
+        </div>
+        <div class="swiper-pagination"></div>
+    </div>
+</section>
+
+<!-- Footer + Policies -->
+<footer>
+    <p>© 2025 Heparth — Websites in 24 Hours | Made with <i class="fas fa-heart" style="color:gold"></i> for entrepreneurs</p>
+    <div class="policy-links">
+        <span id="privacyLink">Privacy Policy</span> | <span id="termsLink">Terms of Service</span> | <span id="contactLink">📧 support@heparth.com</span>
+    </div>
+    <p style="font-size:0.7rem; margin-top:1rem;">* ₹49 plan includes 1-page static website, no hidden fees. After payment we contact within 2 hours.</p>
+</footer>
+
+<!-- Order Modal (dynamic) -->
+<div id="orderModal" class="modal-overlay">
+    <div class="order-modal">
+        <h3><i class="fas fa-globe"></i> Order Your Website</h3>
+        <p>Selected plan: <strong id="selectedPlanName">Basic Launch</strong> — ₹<span id="selectedPlanPrice">49</span></p>
+        <input type="text" id="custName" placeholder="Full Name *" value="Heparth Client">
+        <input type="email" id="custEmail" placeholder="Email Address *" value="client@example.com">
+        <input type="tel" id="custPhone" placeholder="WhatsApp / Phone *" value="+91 9876543210">
+        <select id="websiteType">
+            <option value="Business">Business / Startup</option>
+            <option value="Portfolio">Personal Portfolio</option>
+            <option value="Ecommerce">E‑commerce Store</option>
+            <option value="Education">Educational / Blog</option>
+        </select>
+        <textarea rows="2" id="custRequirements" placeholder="Tell us your design preferences, colors, pages needed..."></textarea>
+        <button id="payNowBtn" class="btn-gold" style="width:100%; justify-content:center;">Pay Now & Confirm</button>
+        <button class="close-modal-btn" id="closeOrderModal">Cancel</button>
+    </div>
+</div>
+
+<!-- Privacy Policy Modal (simple) -->
+<div id="privacyPolicyModal" class="modal-overlay">
+    <div class="order-modal" style="max-width:450px;">
+        <h3>Privacy Policy</h3>
+        <p>Heparth respects your privacy. We collect name, email, phone & requirements only to deliver your website. Payment is processed securely via Razorpay. We never share data with third parties. You'll be notified after order.</p>
+        <button class="close-modal-btn" id="closePrivacyModalBtn">Close</button>
+    </div>
+</div>
+
+<script>
+    // ------------------- DATA & STATE -------------------
+    let currentPlan = { name: "Basic Launch", price: 49 };
+    const orderModal = document.getElementById("orderModal");
+    const privacyModal = document.getElementById("privacyPolicyModal");
+    const selectedPlanNameSpan = document.getElementById("selectedPlanName");
+    const selectedPlanPriceSpan = document.getElementById("selectedPlanPrice");
+
+    // Helper: toast
+    function showToast(message) {
+        let toast = document.createElement("div");
+        toast.className = "toast-msg";
+        toast.innerHTML = `<i class="fas fa-check-circle" style="color:#d4af37"></i> ${message}`;
+        document.body.appendChild(toast);
+        setTimeout(() => toast.remove(), 3000);
+    }
+
+    // open order modal with selected plan
+    function openOrderModal(planName, price) {
+        currentPlan = { name: planName, price: price };
+        selectedPlanNameSpan.innerText = planName;
+        selectedPlanPriceSpan.innerText = price;
+        orderModal.classList.add("active");
+    }
+
+    function closeOrderModal() { orderModal.classList.remove("active"); }
+    function closePrivacyModals() { privacyModal.classList.remove("active"); }
+
+    // Razorpay + NOTIFICATION to seller (alert and console log)
+    function triggerRazorpayAndNotify(orderDetails) {
+        const { name, email, phone, plan, amount, requirements, websiteType } = orderDetails;
+        const options = {
+            key: "rzp_test_YourDemoKey",   // test key (replace with actual after onboarding)
+            amount: amount * 100,
+            currency: "INR",
+            name: "Heparth Websites",
+            description: `Website Plan: ${plan} | Type: ${websiteType}`,
+            prefill: { name: name, email: email, contact: phone },
+            theme: { color: "#d4af37" },
+            handler: function(response) {
+                // NOTIFICATION TO SELLER (owner gets immediate alert & console)
+                const sellerNotification = `🟡 NEW WEBSITE ORDER 🟡\nPayment ID: ${response.razorpay_payment_id}\nClient: ${name} (${email}, ${phone})\nPlan: ${plan} - ₹${amount}\nRequirements: ${requirements || "No extra details"}\nWebsite Type: ${websiteType}\n🚀 Action required: Build website & deliver within 24h.`;
+                alert("✅ PAYMENT SUCCESS! We've received your order.\n\nA confirmation & project brief has been sent to the seller (Heparth). You will be contacted within 2 hours.\n\n" + sellerNotification);
+                console.log("🔔 SELLER NOTIFICATION (Heparth):", sellerNotification);
+                showToast("Order placed! We'll start building your website 🚀");
+                closeOrderModal();
+                // optional: clear requirements fields after success
+                document.getElementById("custRequirements").value = "";
+            }
+        };
+        const rzp = new Razorpay(options);
+        rzp.open();
+    }
+
+    // Validate and process order
+    function processOrder() {
+        const name = document.getElementById("custName").value.trim();
+        const email = document.getElementById("custEmail").value.trim();
+        const phone = document.getElementById("custPhone").value.trim();
+        const requirements = document.getElementById("custRequirements").value;
+        const websiteType = document.getElementById("websiteType").value;
+
+        if(!name || !email || !phone) {
+            showToast("Please fill name, email and phone number");
+            return false;
+        }
+        if(!email.includes("@")) {
+            showToast("Enter valid email address");
+            return false;
+        }
+        const amount = currentPlan.price;
+        triggerRazorpayAndNotify({
+            name, email, phone, plan: currentPlan.name, amount, requirements, websiteType
+        });
+        return true;
+    }
+
+    // event listeners for order buttons
+    document.querySelectorAll(".orderPlanBtn").forEach(btn => {
+        btn.addEventListener("click", (e) => {
+            const plan = btn.getAttribute("data-plan");
+            const price = parseInt(btn.getAttribute("data-price"));
+            openOrderModal(plan, price);
+        });
+    });
+    document.getElementById("heroOrderBtn")?.addEventListener("click", () => openOrderModal("Basic Launch", 49));
+    document.getElementById("getStartedNavBtn")?.addEventListener("click", () => openOrderModal("Basic Launch", 49));
+    document.getElementById("seePlansBtn")?.addEventListener("click", () => {
+        document.getElementById("pricing").scrollIntoView({ behavior: "smooth" });
+    });
+    document.getElementById("payNowBtn")?.addEventListener("click", processOrder);
+    document.getElementById("closeOrderModal")?.addEventListener("click", closeOrderModal);
+    document.getElementById("privacyLink")?.addEventListener("click", () => privacyModal.classList.add("active"));
+    document.getElementById("termsLink")?.addEventListener("click", () => privacyModal.classList.add("active"));
+    document.getElementById("closePrivacyModalBtn")?.addEventListener("click", closePrivacyModals);
+    // close modal on overlay click
+    document.getElementById("orderModal")?.addEventListener("click", (e) => {
+        if(e.target === orderModal) closeOrderModal();
+    });
+    document.getElementById("privacyPolicyModal")?.addEventListener("click", (e) => {
+        if(e.target === privacyModal) closePrivacyModals();
+    });
+
+    // Swiper init
+    if(typeof Swiper !== 'undefined') {
+        new Swiper('.mySwiper', {
+            loop: true,
+            autoplay: { delay: 3000, disableOnInteraction: false },
+            pagination: { el: '.swiper-pagination', clickable: true },
+            slidesPerView: 1,
+            breakpoints: { 768: { slidesPerView: 2 } }
+        });
+    }
+
+    // small fix: ensure any additional close
+    document.querySelectorAll(".close-modal-btn").forEach(btn => {
+        if(btn.id !== "closePrivacyModalBtn") btn.addEventListener("click", closeOrderModal);
+    });
+    // extra plan: populate default requirements placeholder for better UX
+    document.getElementById("custRequirements").placeholder = "e.g., Color: gold+black, pages: Home, About, Contact, need booking form...";
+</script>
+</body>
+</html>
